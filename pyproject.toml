@@ -1,0 +1,31 @@
+[build-system]
+requires = ["scikit-build-core==0.11.6", "pybind11==2.13.6"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "diffvg"
+version = "0.1.0"
+description = "CUDA build of DiffVG with PyTorch bindings"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "cssutils>=2.3",
+    "matplotlib>=3.6",
+    "numpy>=1.23",
+    "scikit-image>=0.20",
+    "svgpathtools>=1.4",
+    "torch>=2",
+]
+
+[project.scripts]
+diffvg-check = "diffvg_tools.check:main"
+
+[tool.scikit-build]
+wheel.packages = ["upstream/pydiffvg", "diffvg_tools"]
+sdist.include = ["upstream/**", "CMakeLists.txt", "LICENSE", "NOTICE"]
+
+[tool.uv]
+# Reproduce the local test stack without pinning PyTorch in downstream apps.
+constraint-dependencies = ["torch==2.5.1", "numpy<2"]
