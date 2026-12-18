@@ -16,8 +16,10 @@ uv add "git+https://github.com/tztztztztz/diffvg-cuda.git" --tag v0.1.0
 - 用 CMake 和 scikit-build-core 在安装时自动编译 CUDA 扩展，无需手动运行 `setup.py` 或拉取 Git 子模块。
 - 保留原版渲染算法和 `pydiffvg` 接口，新增 `uv run diffvg-check` 检查 GPU 渲染和反向传播。
 
-## Credits
+## Attribution
 
-感谢 [DiffVG](https://github.com/BachiLi/diffvg) 的原作者和所有贡献者。上游代码采用 [Apache-2.0](LICENSE) 许可证，源码版本及改动说明见 [NOTICE](NOTICE)。
+本项目基于 [BachiLi/diffvg](https://github.com/BachiLi/diffvg)。[`upstream/`](upstream/) 中的渲染算法、C++/CUDA 源码及 PyTorch 接口均来自原项目，未经修改。上游代码采用 [Apache License 2.0](LICENSE)。
 
-如用于学术研究，请引用原论文：Tzu-Mao Li、Michal Lukáč、Michaël Gharbi 和 Jonathan Ragan-Kelley，*Differentiable Vector Graphics Rasterization for Editing and Learning*，SIGGRAPH Asia 2020。
+本仓库新增了 CUDA 构建配置、uv 打包与依赖管理，以及 GPU 验证工具。具体源码版本和改动说明见 [NOTICE](NOTICE)。
+
+> Tzu-Mao Li, Michal Lukáč, Michaël Gharbi, and Jonathan Ragan-Kelley. *Differentiable Vector Graphics Rasterization for Editing and Learning*. SIGGRAPH Asia 2020.
