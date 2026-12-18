@@ -11,7 +11,14 @@ uv add "git+https://github.com/tztztztztz/diffvg-uv.git"
 uv run diffvg-check
 ```
 
-默认检测 CUDA Toolkit 12.4 及以上版本和可用的 nvcc，找不到时编译 CPU 版。首次安装前可设置 `DIFFVG_BACKEND=cpu` 或 `DIFFVG_BACKEND=cuda` 强制选择。CUDA 默认目标为 SM 89，其他架构可用 `CUDAARCHS` 指定。
+默认在可用的 nvcc 和 CUDA Toolkit 12.4 及以上版本下编译 CUDA 版，否则编译 CPU 版。CUDA 默认目标为 SM 89，其他架构可在首次构建时设置 `CUDAARCHS`。
+
+如需固定后端，在使用 DiffVG 的项目的 `pyproject.toml` 中添加以下配置，再运行 `uv sync`。将 `cpu` 换成 `cuda` 可强制使用 CUDA，删除配置则恢复自动检测。
+
+```toml
+[tool.uv.config-settings-package]
+diffvg = { "cmake.define.DIFFVG_BACKEND" = "cpu" }
+```
 
 ## 相比原版 DiffVG 的改动
 
