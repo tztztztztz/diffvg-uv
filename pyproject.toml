@@ -24,7 +24,7 @@ diffvg-check = "diffvg_tools.check:main"
 
 [tool.scikit-build]
 wheel.packages = ["upstream/pydiffvg", "diffvg_tools"]
-sdist.include = ["upstream/**", "CMakeLists.txt", "LICENSE", "NOTICE"]
+sdist.exclude = ["/.venv", "/dist", "/build"]
 
 [tool.uv]
 # Reproduce the local test stack without pinning PyTorch in downstream apps.
