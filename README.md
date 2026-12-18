@@ -22,11 +22,15 @@ diffvg = { "cmake.define.DIFFVG_BACKEND" = "cpu" }
 
 | 配置值 | 构建行为 |
 | --- | --- |
-| `auto`（默认） | 检测到可用的 nvcc 和 CUDA Toolkit 12.4 及以上版本时编译 CUDA 版，否则编译 CPU 版 |
+| `auto`（默认） | 检测到支持 C++17 的 CUDA 工具链时编译 CUDA 版，否则编译 CPU 版 |
 | `cpu` | 只编译 CPU 版，无需 CUDA Toolkit |
 | `cuda` | 强制编译 CUDA 版，缺少所需工具链时安装失败 |
 
-修改配置后运行 `uv sync`。CUDA 默认目标为 SM 89，其他架构可在首次构建前设置 `CUDAARCHS`。
+修改配置后运行 `uv sync`。
+
+默认按构建时可见的 GPU 架构编译，并保留 PTX，方便在其他兼容显卡上运行。没有可见 GPU 或编译器无法识别显卡架构时，会为工具链支持的主要架构编译，耗时较长。
+
+通常无需手动指定架构。如需为其他机器构建，可在首次安装前设置 `CUDAARCHS`，例如 `export CUDAARCHS="80;86"`。
 
 ### 验证实际运行设备
 
