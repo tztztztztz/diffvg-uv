@@ -22,11 +22,13 @@ diffvg = { "cmake.define.DIFFVG_BACKEND" = "cpu" }
 
 | 配置值 | 构建行为 |
 | --- | --- |
-| `auto`（默认） | 检测到支持 C++17 的 CUDA 工具链时编译 CUDA 版，否则编译 CPU 版 |
+| `auto`（默认） | 自动检测本机 CUDA 工具链，可用时编译 CUDA 版，否则编译 CPU 版 |
 | `cpu` | 只编译 CPU 版，无需 CUDA Toolkit |
 | `cuda` | 强制编译 CUDA 版，缺少所需工具链时安装失败 |
 
 修改配置后运行 `uv sync`。
+
+编译 CUDA 版时，请选择与 CUDA 版本兼容的 GCC。本机已验证的组合包括 CUDA 11.8 搭配 GCC 11，以及 CUDA 12.4 和 13.0 搭配 GCC 13。
 
 默认按构建时可见的 GPU 架构编译，并保留 PTX，方便在其他兼容显卡上运行。没有可见 GPU 或编译器无法识别显卡架构时，会为工具链支持的主要架构编译，耗时较长。
 
