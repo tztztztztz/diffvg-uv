@@ -1,12 +1,22 @@
-"""Verify that the installed DiffVG wheel can render and differentiate on CUDA."""
-import torch
+"""Render and differentiate a curve on the selected DiffVG backend."""
+import argparse
+
+import diffvg
 import pydiffvg
+import torch
 
 
 def main():
-    if not torch.cuda.is_available() or not pydiffvg.get_use_gpu():
-        raise RuntimeError("CUDA unavailable. Check the driver and CUDA_VISIBLE_DEVICES.")
-    device = torch.device("cuda", torch.cuda.current_device())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=["cpu", "cuda"])
+    args = parser.parse_args()
+    if args.device:
+        pydiffvg.set_device(args.device)
+    device = pydiffvg.get_device()
+    if device.type == "cuda":
+        if not torch.cuda.is_available():
+            parser.error("CUDA is unavailable to PyTorch.")
+        device = torch.device("cuda", torch.cuda.current_device())
     points = torch.tensor([[3., 8.], [9., 25.], [15., 4.], [26., 22.]],
                           device=device, requires_grad=True)
     path = pydiffvg.Path(num_control_points=torch.tensor([2], dtype=torch.int32),
@@ -21,11 +31,11 @@ def main():
     alpha.sum().backward()
     grad = points.grad
     if image.device != device or grad is None or grad.device != device:
-        raise RuntimeError("DiffVG did not use the selected GPU.")
+        raise RuntimeError("DiffVG did not use the selected device.")
     if not torch.isfinite(grad).all() or not grad.abs().sum().item():
         raise RuntimeError("Invalid DiffVG gradients.")
-    print(f"DiffVG CUDA forward/backward OK | {torch.cuda.get_device_name(device)} | "
-          f"torch {torch.__version__}")
+    backend = "cuda" if diffvg.has_cuda else "cpu"
+    print(f"DiffVG forward/backward OK | build={backend} | device={device} | torch={torch.__version__}")
 
 
 if __name__ == "__main__":

@@ -4,8 +4,8 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "diffvg"
-version = "0.1.0"
-description = "CUDA build of DiffVG with PyTorch bindings"
+version = "0.2.0"
+description = "DiffVG for CPU and CUDA with PyTorch bindings"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

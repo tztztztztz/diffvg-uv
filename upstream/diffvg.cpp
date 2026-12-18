@@ -1,3 +1,4 @@
+// DiffVG UV: guard GPU-only Thrust calls and expose the compiled backend.
 #include "diffvg.h"
 #include "aabb.h"
 #include "shape.h"
@@ -19,8 +20,10 @@
 #include <cassert>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
+#ifdef COMPILE_WITH_CUDA
 #include <thrust/execution_policy.h>
 #include <thrust/sort.h>
+#endif
 
 namespace py = pybind11;
 
@@ -1592,7 +1595,9 @@ void render(std::shared_ptr<Scene> scene,
             morton_codes
         }, num_samples, scene->use_gpu);
         if (scene->use_gpu) {
+#ifdef COMPILE_WITH_CUDA
             thrust::sort_by_key(thrust::device, morton_codes, morton_codes + num_samples, boundary_ids);
+#endif
         } else {
             // Don't need to sort for CPU, we are not using SIMD hardware anyway.
             // thrust::sort_by_key(thrust::host, morton_codes, morton_codes + num_samples, boundary_ids);
@@ -1649,6 +1654,11 @@ void render(std::shared_ptr<Scene> scene,
 }
 
 PYBIND11_MODULE(diffvg, m) {
+#ifdef COMPILE_WITH_CUDA
+    m.attr("has_cuda") = true;
+#else
+    m.attr("has_cuda") = false;
+#endif
     m.doc() = "Differential Vector Graphics";
 
     py::class_<ptr<void>>(m, "void_ptr")
