@@ -1,0 +1,4 @@
+This distribution includes DiffVG from https://github.com/BachiLi/diffvg
+at revision 85802a71fbcc72d79cb75716eb4da4392fd09532 (Apache-2.0).
+The C++ sources, headers and pydiffvg package under upstream/ are unmodified.
+The standalone CUDA build, uv packaging, documentation and checks are new.
